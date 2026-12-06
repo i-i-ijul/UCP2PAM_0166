@@ -9,4 +9,6 @@ interface AccountApiService {
     @POST("register")
     suspend fun postRegister(@Body dataAccount: DataAccount): retrofit2.Response<Void>
 
+    @POST("login")
+    suspend fun postLogin(@Body dataAccount: DataAccount): retrofit2.Response<Void>
 }
