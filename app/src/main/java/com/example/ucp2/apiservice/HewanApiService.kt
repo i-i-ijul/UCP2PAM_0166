@@ -14,4 +14,8 @@ interface HewanApiService {
 
     @POST("hewan")
     suspend fun postHewan(@Body dataHewan: DataHewan): retrofit2.Response<Void>
+
+    @GET("hewan/{id}")
+    suspend fun getSatuHewan(@Query("id") id: Int): DataHewan
+
 }
