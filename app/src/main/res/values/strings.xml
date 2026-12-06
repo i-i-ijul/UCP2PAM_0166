@@ -33,4 +33,5 @@
     <string name="jenis_hewan">Jenis Hewan</string>
     <string name="tanggal_lahir">Tanggal Lahir</string>
     <string name="harga_hewan">Harga Hewan</string>
+    <string name="status_hewan">Status Hewan</string>
 </resources>
