@@ -22,4 +22,7 @@
     <string name="menu_hewan">Data Hewan</string>
     <string name="menu_tambah_hewan">Tambah Hewan</string>
     <string name="menu_profile">Profil</string>
+
+    <!-- Data Hewan -->
+    <string name="data_hewan">Data Hewan</string>
 </resources>
