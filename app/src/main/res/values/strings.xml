@@ -28,4 +28,5 @@
     <string name="detail_hewan">Detail Hewan</string>
     <string name="tambah_hewan">Tambah Hewan</string>
     <string name="edit_hewan">Edit Hewan</string>
+    <string name="hapus_hewan">Hapus Hewan</string>
 </resources>
