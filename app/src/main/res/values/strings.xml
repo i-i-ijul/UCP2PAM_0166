@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">UCP2</string>
+    <!-- Informasi Aplikasi -->
+    <string name="app_name">TernakKU</string>
+    <string name="app_description">Aplikasi Manajemen dan Katalog Hewan Ternak</string>
+
+    <!-- Autentikasi -->
+    <string name="login">Login</string>
+
 </resources>
