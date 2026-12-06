@@ -56,4 +56,10 @@
     <string name="kesalahan">Terjadi kesalahan</string>
     <string name="koneksi_gagal">Gagal terhubung ke server</string>
     <string name="konfirmasi_hapus">Apakah kamu yakin ingin menghapus data ini?</string>
+
+    <!-- Validator -->
+    <string name="error_username_kosong">Username gaboleh kosong</string>
+    <string name="error_email_kosong">Email gaboleh kosong</string>
+    <string name="error_password_kosong">Password gaboleh kosong</string>
+    <string name="error_harga_invalid">Harga harus lebih dari 0</string>
 </resources>
