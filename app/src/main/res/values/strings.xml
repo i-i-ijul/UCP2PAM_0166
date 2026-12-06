@@ -13,4 +13,6 @@
     <string name="confirm_password">Konfirmasi Password</string>
     <string name="login_title">Selamat Datang Kembali!</string>
     <string name="register_title">Buat Akun Dulu Ah</string>
+    <string name="login_description">Silakan login buat ngelanjutin</string>
+
 </resources>
