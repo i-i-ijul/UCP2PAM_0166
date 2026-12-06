@@ -34,4 +34,8 @@
     <string name="tanggal_lahir">Tanggal Lahir</string>
     <string name="harga_hewan">Harga Hewan</string>
     <string name="status_hewan">Status Hewan</string>
+
+    <!-- Status Hewan -->
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
 </resources>
