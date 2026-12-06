@@ -4,4 +4,5 @@ import com.example.p10.R
 
 object DestinasiDetail: DestinasiNavigasi {
     override val route = "detail_hewan"
+    override val titleRes = R.string.detail_hewan
 }
