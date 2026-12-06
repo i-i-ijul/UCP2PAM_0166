@@ -1,0 +1,8 @@
+package com.example.ucp2.modeldata
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataHewan(
+    val id: Int
+)
