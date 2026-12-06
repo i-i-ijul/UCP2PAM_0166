@@ -18,5 +18,5 @@
 
     <!-- Dashboard -->
     <string name="dashboard">Dashboard</string>
-
+    <string name="welcome">Selamat Datang di TernakKU!</string>
 </resources>
