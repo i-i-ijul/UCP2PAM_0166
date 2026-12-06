@@ -11,4 +11,7 @@ import retrofit2.http.Query
 interface HewanApiService {
     @GET("hewan")
     suspend fun getHewan(): List<DataHewan>
+
+    @POST("hewan")
+    suspend fun postHewan(@Body dataHewan: DataHewan): retrofit2.Response<Void>
 }
