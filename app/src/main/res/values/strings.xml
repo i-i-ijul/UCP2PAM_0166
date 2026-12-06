@@ -30,4 +30,5 @@
     <string name="edit_hewan">Edit Hewan</string>
     <string name="hapus_hewan">Hapus Hewan</string>
     <string name="nama_hewan">Nama Hewan</string>
+    <string name="jenis_hewan">Jenis Hewan</string>
 </resources>
