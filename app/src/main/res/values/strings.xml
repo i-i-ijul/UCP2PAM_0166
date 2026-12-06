@@ -20,4 +20,5 @@
     <string name="dashboard">Dashboard</string>
     <string name="welcome">Selamat Datang di TernakKU!</string>
     <string name="menu_hewan">Data Hewan</string>
+    <string name="menu_tambah_hewan">Tambah Hewan</string>
 </resources>
