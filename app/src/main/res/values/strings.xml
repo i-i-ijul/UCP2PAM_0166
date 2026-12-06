@@ -31,4 +31,5 @@
     <string name="hapus_hewan">Hapus Hewan</string>
     <string name="nama_hewan">Nama Hewan</string>
     <string name="jenis_hewan">Jenis Hewan</string>
+    <string name="tanggal_lahir">Tanggal Lahir</string>
 </resources>
