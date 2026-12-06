@@ -4,4 +4,5 @@ import com.example.ucp2.modeldata.DataHewan
 
 interface RepositoriDataHewan {
     suspend fun getDataHewan(): List<DataHewan>
+    suspend fun postDataHewan(dataHewan: DataHewan): retrofit2.Response<Void>
 }
