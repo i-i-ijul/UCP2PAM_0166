@@ -24,4 +24,6 @@ interface HewanApiService {
         @Body dataHewan: DataHewan
     ): retrofit2.Response<Void>
 
+    @DELETE("hewan/{id}")
+    suspend fun hapusSatuHewan(@Query("id") id: Int): retrofit2.Response<Void>
 }
