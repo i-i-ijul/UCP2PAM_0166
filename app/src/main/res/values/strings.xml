@@ -38,4 +38,13 @@
     <!-- Status Hewan -->
     <string name="status_tersedia">Tersedia</string>
     <string name="status_terjual">Terjual</string>
+
+    <!-- Form dan Tombol -->
+    <string name="simpan">Simpan</string>
+    <string name="ubah">Ubah</string>
+    <string name="batal">Batal</string>
+    <string name="kembali">Kembali</string>
+    <string name="pilih_tanggal">Pilih Tanggal</string>
+    <string name="pilih_status">Pilih Status</string>
+    <string name="cari_hewan">Cari hewan...</string>
 </resources>
