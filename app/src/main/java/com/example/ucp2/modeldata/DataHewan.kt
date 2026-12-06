@@ -6,5 +6,6 @@ import kotlinx.serialization.Serializable
 data class DataHewan(
     val id: Int,
     val nama: String,
-    val jenis: String
+    val jenis: String,
+    val tanggal_lahir: String?
 )
