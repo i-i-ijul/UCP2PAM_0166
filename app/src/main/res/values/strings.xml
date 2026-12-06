@@ -26,4 +26,5 @@
     <!-- Data Hewan -->
     <string name="data_hewan">Data Hewan</string>
     <string name="detail_hewan">Detail Hewan</string>
+    <string name="tambah_hewan">Tambah Hewan</string>
 </resources>
