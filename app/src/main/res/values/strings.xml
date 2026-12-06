@@ -47,4 +47,13 @@
     <string name="pilih_tanggal">Pilih Tanggal</string>
     <string name="pilih_status">Pilih Status</string>
     <string name="cari_hewan">Cari hewan...</string>
+
+    <!-- Pesan -->
+    <string name="data_berhasil_disimpan">Data berhasil disimpan</string>
+    <string name="data_berhasil_diubah">Data berhasil diubah</string>
+    <string name="data_berhasil_dihapus">Data berhasil dihapus</string>
+    <string name="data_kosong">Belum ada data hewan</string>
+    <string name="kesalahan">Terjadi kesalahan</string>
+    <string name="koneksi_gagal">Gagal terhubung ke server</string>
+    <string name="konfirmasi_hapus">Apakah kamu yakin ingin menghapus data ini?</string>
 </resources>
