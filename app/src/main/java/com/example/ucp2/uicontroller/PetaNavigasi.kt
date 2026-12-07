@@ -77,6 +77,11 @@ fun HostNavigasi(
             arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
                 type = NavType.IntType
             })
-        )
+        ) {
+            EditHewanScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
+            )
+        }
     }
 }
