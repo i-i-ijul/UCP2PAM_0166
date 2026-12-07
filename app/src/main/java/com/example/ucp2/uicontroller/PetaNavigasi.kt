@@ -19,5 +19,6 @@ import com.example.ucp2.uicontroller.route.DestinasiRegister
 @Composable
 fun DataHewanApp(
     navController: NavHostController = rememberNavController(),
+    modifier: Modifier = Modifier
 ) {
 }
