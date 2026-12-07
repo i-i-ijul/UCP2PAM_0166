@@ -26,6 +26,7 @@ fun DataHewanApp(
 
 @Composable
 fun HostNavigasi(
+    navController: NavHostController,
 ) {
     }
 }
