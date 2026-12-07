@@ -29,5 +29,11 @@ fun HostNavigasi(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
+    NavHost(
+        navController = navController,
+        startDestination = DestinasiLogin.route,
+        modifier = modifier
+
+    )
     }
 }
