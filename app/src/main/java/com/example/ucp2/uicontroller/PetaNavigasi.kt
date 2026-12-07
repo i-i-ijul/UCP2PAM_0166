@@ -41,5 +41,10 @@ fun HostNavigasi(
                 navigateToHome = { navController.navigate(DestinasiHome.route) }
             )
         }
+        composable(DestinasiRegister.route) {
+            RegisterScreen(
+                navigateBack = { navController.navigate(DestinasiLogin.route) }
+            )
+        }
     }
 }
