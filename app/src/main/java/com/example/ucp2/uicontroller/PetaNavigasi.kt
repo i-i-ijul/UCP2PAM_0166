@@ -46,5 +46,13 @@ fun HostNavigasi(
                 navigateBack = { navController.navigate(DestinasiLogin.route) }
             )
         }
+        composable(DestinasiHome.route) {
+            HomeScreen(
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route)},
+                navigateToItemUpdate = {
+                    navController.navigate("${DestinasiDetail.route}/${it}")
+                }
+            )
+        }
     }
 }
