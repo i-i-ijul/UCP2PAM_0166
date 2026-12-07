@@ -54,5 +54,10 @@ fun HostNavigasi(
                 }
             )
         }
+        composable(DestinasiEntry.route) {
+            EntryHewanScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
     }
 }
