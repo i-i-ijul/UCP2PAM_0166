@@ -23,3 +23,9 @@ fun DataHewanApp(
 ) {
     HostNavigasi(navController = navController, modifier = modifier)
 }
+
+@Composable
+fun HostNavigasi(
+) {
+    }
+}
