@@ -1,0 +1,23 @@
+package com.example.ucp2.uicontroller
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.ucp2.uicontroller.route.DestinasiDetail
+import com.example.ucp2.uicontroller.route.DestinasiEdit
+import com.example.ucp2.uicontroller.route.DestinasiEntry
+import com.example.ucp2.uicontroller.route.DestinasiHome
+import com.example.ucp2.uicontroller.route.DestinasiLogin
+import androidx.compose.ui.Modifier
+import com.example.ucp2.uicontroller.route.DestinasiRegister
+
+@Composable
+fun DataHewanApp(
+    navController: NavHostController = rememberNavController(),
+) {
+}
