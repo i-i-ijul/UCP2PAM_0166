@@ -1,0 +1,13 @@
+
+package com.example.ucp2.apiservice
+
+import com.example.ucp2.repositori.TokenManager
+import kotlinx.coroutines.runBlocking
+import okhttp3.Interceptor
+import okhttp3.Response
+
+class AuthInterceptor(
+    private val tokenManager: TokenManager
+) :
+    }
+}
