@@ -25,7 +25,12 @@ fun HewanTopAppBar(
     CenterAlignedTopAppBar(title = { Text(title) },
         modifier = modifier,
         scrollBehavior = scrollBehavior,
-        navigationIcon =
+        navigationIcon = {
+            if (canNavigateBack) {
+                IconButton(onClick = navigateUp) {
+                    Icon(
+
+                    )
                 }
             }
         }
