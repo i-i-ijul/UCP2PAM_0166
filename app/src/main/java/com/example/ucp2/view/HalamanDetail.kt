@@ -92,3 +92,47 @@ fun DetailHewanScreen(
         )
     }
 }
+
+@Composable
+private fun BodyDetailDataHewan(
+    statusUIDetail: StatusUIDetail,
+    onDelete: () -> Unit,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .padding(dimensionResource(R.dimen.padding_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+    ) {
+        var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+
+        when (statusUIDetail) {
+            is StatusUIDetail.Success -> {
+                DetailDataHewan(
+                    hewan = statusUIDetail.satuHewan.data,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                OutlinedButton(
+                    onClick = { deleteConfirmationRequired = true },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.hapus_hewan))
+                }
+                if (deleteConfirmationRequired) {
+                    DeleteConfirmationDialog(
+                        onDeleteConfirm = {
+                            deleteConfirmationRequired = false
+                            onDelete()
+                        },
+                        onDeleteCancel = { deleteConfirmationRequired = false },
+                        modifier = Modifier.padding(dimensionResource(R.dimen.padding_medium))
+                    )
+                }
+            }
+            is StatusUIDetail.Loading -> LoadingScreen()
+            is StatusUIDetail.Error -> ErrorScreen(retryAction = retryAction)
+        }
+    }
+}
