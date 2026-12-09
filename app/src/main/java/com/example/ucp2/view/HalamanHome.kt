@@ -303,20 +303,39 @@ fun ItemHewan(
                     text = hewan.nama,
                     style = MaterialTheme.typography.titleLarge,
                 )
-                Spacer(Modifier.weight(1f))
-                Icon(
-                    imageVector = Icons.Default.Phone,
-                    contentDescription = null,
-                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Text(
                     text = hewan.jenis,
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = hewan.tanggal_lahir.toString(),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
-            Text(
-                text = hewan.tanggal_lahir.toString(),
-                style = MaterialTheme.typography.titleMedium
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = hewan.harga.toString(),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = hewan.status,
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
         }
     }
 }
