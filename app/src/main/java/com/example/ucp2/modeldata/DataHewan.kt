@@ -35,3 +35,8 @@ fun DetailHewan.toDataHewan(): DataHewan = DataHewan(
     harga = harga,
     status = status
 )
+
+fun DataHewan.toUiStateHewan(isEntryValid: Boolean = false): UIStateHewan = UIStateHewan(
+    detailHewan = this.toDetailHewan(),
+    isEntryValid = isEntryValid
+)
