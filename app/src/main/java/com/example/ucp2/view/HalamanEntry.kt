@@ -96,3 +96,250 @@ fun EntryHewanScreen(
         )
     }
 }
+
+@Composable
+fun EntryHewanBody(
+    uiStateHewan: UIStateHewan,
+    onHewanValueChange: (DetailHewan) -> Unit,
+    onSaveClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_large)),
+        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
+    ) {
+        com.example.ucp2.view.FormTambahHewan(
+            detailHewan = uiStateHewan.detailHewan,
+            onValueChange = onHewanValueChange,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Button(
+            onClick = onSaveClick,
+            enabled = uiStateHewan.isEntryValid,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.simpan))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FormTambahHewan(
+    detailHewan: DetailHewan,
+    modifier: Modifier = Modifier,
+    onValueChange: (DetailHewan) -> Unit = {},
+    enabled: Boolean = true
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+    ) {
+        OutlinedTextField(
+            value = detailHewan.nama,
+            onValueChange = { onValueChange(detailHewan.copy(nama = it)) },
+            label = { Text(stringResource(R.string.nama_hewan)) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+        OutlinedTextField(
+            value = detailHewan.jenis,
+            onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
+            label = { Text(stringResource(R.string.jenis_hewan)) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+
+
+        var showDatePicker by remember {
+            mutableStateOf(false)
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier.weight(1f)
+            ) {
+                OutlinedTextField(
+                    value = detailHewan.tanggal_lahir,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text("Tgl Lahir")
+                    },
+                    placeholder = {
+                        Text("Pilih tanggal lahir")
+                    },
+                    trailingIcon = {
+                        IconButton(
+                            onClick = {
+                                if (enabled) showDatePicker = true
+                            }
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.DateRange,
+                                contentDescription = "Icon kalender"
+                            )
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    enabled = enabled,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clickable(enabled = enabled) {
+                            showDatePicker = true
+                        }
+                )
+            }
+        }
+
+        if (showDatePicker) {
+            val datePickerState = rememberDatePickerState(
+                initialSelectedDateMillis = null,
+                yearRange = 1900..Calendar.getInstance().get(Calendar.YEAR),
+                selectableDates = object : SelectableDates {
+                    override fun isSelectableDate(utcTimeMillis: Long): Boolean {
+                        val today = Calendar.getInstance().apply {
+                            set(Calendar.HOUR_OF_DAY, 0)
+                            set(Calendar.MINUTE, 0)
+                            set(Calendar.SECOND, 0)
+                            set(Calendar.MILLISECOND, 0)
+                        }.timeInMillis
+
+                        return utcTimeMillis <= today
+                    }
+                }
+            )
+
+            DatePickerDialog(
+                onDismissRequest = {
+                    showDatePicker = false
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            datePickerState.selectedDateMillis?.let { millis ->
+                                val formatter = SimpleDateFormat(
+                                    "yyyy-MM-dd",
+                                    Locale.US
+                                ).apply {
+                                    timeZone = TimeZone.getTimeZone("UTC")
+                                }
+
+                                val tanggal = formatter.format(Date(millis))
+
+                                onValueChange(
+                                    detailHewan.copy(tanggal_lahir = tanggal)
+                                )
+                            }
+
+                            showDatePicker = false
+                        },
+                        enabled = datePickerState.selectedDateMillis != null
+                    ) {
+                        Text("Pilih")
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            showDatePicker = false
+                        }
+                    ) {
+                        Text("Batal")
+                    }
+                }
+            ) {
+                DatePicker(
+                    state = datePickerState,
+                    title = {
+                        Text("Pilih Tanggal Lahir")
+                    },
+                    showModeToggle = false
+                )
+            }
+        }
+
+        OutlinedTextField(
+            value = detailHewan.harga.toString(),
+            onValueChange = { onValueChange(detailHewan.copy(harga = it.toIntOrNull() ?: 0)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            label = { Text(text = stringResource(R.string.harga_hewan)) },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = enabled,
+            singleLine = true
+        )
+        var expanded by remember { mutableStateOf(false) }
+
+        val pilihanStatus = listOf("tersedia", "terjual")
+
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = {
+                if (enabled) {
+                    expanded = !expanded
+                }
+            }
+        ) {
+            OutlinedTextField(
+                value = detailHewan.status,
+                onValueChange = {},
+                readOnly = true,
+                label = {
+                    Text(text = stringResource(R.string.status_hewan))
+                },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(
+                        expanded = expanded
+                    )
+                },
+                modifier = Modifier
+                    .menuAnchor()
+                    .fillMaxWidth(),
+                enabled = enabled,
+                singleLine = true
+            )
+
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = {
+                    expanded = false
+                }
+            ) {
+                pilihanStatus.forEach { status ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(text = status)
+                        },
+                        onClick = {
+                            onValueChange(
+                                detailHewan.copy(status = status)
+                            )
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+        if (enabled) {
+            Text(
+                text = stringResource(R.string.required_field),
+                modifier = Modifier.padding(start = dimensionResource(R.dimen.padding_medium))
+            )
+        }
+        HorizontalDivider(
+            thickness = dimensionResource(R.dimen.padding_small),
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium))
+        )
+    }
+}
