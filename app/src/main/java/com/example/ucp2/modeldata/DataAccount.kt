@@ -3,9 +3,14 @@ package com.example.ucp2.modeldata
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class DataAccount (
-    val id: Int = 0,
+data class DataRegister(
     val username: String = "",
-    val password: String = "",
-    val email: String = ""
+    val email: String = "",
+    val password: String = ""
+)
+
+@Serializable
+data class LoginRequest(
+    val email: String,
+    val password: String
 )

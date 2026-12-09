@@ -1,7 +1,6 @@
 package com.example.ucp2.uicontroller
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -14,7 +13,17 @@ import com.example.ucp2.uicontroller.route.DestinasiEntry
 import com.example.ucp2.uicontroller.route.DestinasiHome
 import com.example.ucp2.uicontroller.route.DestinasiLogin
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ucp2.uicontroller.route.DestinasiRegister
+import com.example.ucp2.view.DetailHewanScreen
+import com.example.ucp2.view.EditHewanScreen
+import com.example.ucp2.view.EntryHewanScreen
+import com.example.ucp2.view.HomeScreen
+import com.example.ucp2.view.LoginScreen
+import com.example.ucp2.view.RegisterScreen
+import com.example.ucp2.viewmodel.LoginViewModel
+import com.example.ucp2.viewmodel.PenyediaViewModel
+import com.example.ucp2.viewmodel.RegisterViewModel
 
 @Composable
 fun DataHewanApp(
@@ -35,15 +44,37 @@ fun HostNavigasi(
         modifier = modifier
 
     ) {
+
         composable(DestinasiLogin.route) {
+            val loginViewModel: LoginViewModel =
+                viewModel(factory = PenyediaViewModel.Factory)
+
             LoginScreen(
-                navigateToRegister = { navController.navigate(DestinasiRegister.route) },
-                navigateToHome = { navController.navigate(DestinasiHome.route) }
+                onLogin = { email, password ->
+                    loginViewModel.login(email, password) {
+                        navController.navigate(DestinasiHome.route) {
+                            popUpTo(DestinasiLogin.route) {
+                                inclusive = true
+                            }
+                            launchSingleTop = true
+                        }
+                    }
+                },
+                onRegisterClick = {
+                    navController.navigate(DestinasiRegister.route)
+                }
             )
         }
         composable(DestinasiRegister.route) {
+            val registerViewModel: RegisterViewModel =
+                viewModel(factory = PenyediaViewModel.Factory)
             RegisterScreen(
-                navigateBack = { navController.navigate(DestinasiLogin.route) }
+                onRegister = { username, email, password ->
+                    registerViewModel.register(username, email, password)
+                },
+                onLoginClick = {
+                    navController.navigate(DestinasiLogin.route)
+                }
             )
         }
         composable(DestinasiHome.route) {

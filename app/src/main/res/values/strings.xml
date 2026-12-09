@@ -20,6 +20,7 @@
     <string name="dashboard">Dashboard</string>
     <string name="welcome">Selamat Datang di TernakKU!</string>
     <string name="menu_hewan">Data Hewan</string>
+    <string name="entry_hewan">Entry Hewan</string>
     <string name="menu_tambah_hewan">Tambah Hewan</string>
     <string name="menu_profile">Profil</string>
 
@@ -43,10 +44,13 @@
     <string name="simpan">Simpan</string>
     <string name="ubah">Ubah</string>
     <string name="batal">Batal</string>
+    <string name="iya">Iya</string>
     <string name="kembali">Kembali</string>
     <string name="pilih_tanggal">Pilih Tanggal</string>
     <string name="pilih_status">Pilih Status</string>
     <string name="cari_hewan">Cari hewan...</string>
+    <string name="loading">Tunggu ya...</string>
+    <string name="retry">Coba ulangi</string>
 
     <!-- Pesan -->
     <string name="data_berhasil_disimpan">Data berhasil disimpan</string>
@@ -62,4 +66,6 @@
     <string name="error_email_kosong">Email gaboleh kosong</string>
     <string name="error_password_kosong">Password gaboleh kosong</string>
     <string name="error_harga_invalid">Harga harus lebih dari 0</string>
+    <string name="tanya">Yakin mau ngehapus data ini?</string>
+    <string name="required_field">Tolong diisi ya!</string>
 </resources>

@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.p10"
+    namespace = "com.example.ucp2"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.p10"
+        applicationId = "com.example.ucp2"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -48,6 +48,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.ui)
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
