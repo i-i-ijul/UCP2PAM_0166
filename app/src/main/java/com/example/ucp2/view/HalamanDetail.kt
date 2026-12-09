@@ -136,3 +136,50 @@ private fun BodyDetailDataHewan(
         }
     }
 }
+
+@Composable
+fun DetailDataHewan(
+    hewan: DataHewan,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(dimensionResource(R.dimen.padding_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_medium))
+        ) {
+            BarisDetailData(
+                labelResID = R.string.nama_hewan,
+                itemDetail = hewan.nama,
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+            )
+            BarisDetailData(
+                labelResID = R.string.jenis_hewan,
+                itemDetail = hewan.jenis,
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+            )
+            BarisDetailData(
+                labelResID = R.string.tanggal_lahir,
+                itemDetail = hewan.tanggal_lahir ?: "-",
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+            )
+            BarisDetailData(
+                labelResID = R.string.harga_hewan,
+                itemDetail = hewan.harga.toString(),
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+            )
+            BarisDetailData(
+                labelResID = R.string.status_hewan,
+                itemDetail = hewan.status,
+                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+            )
+        }
+    }
+}
