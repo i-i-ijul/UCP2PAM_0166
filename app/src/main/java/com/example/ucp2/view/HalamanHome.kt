@@ -129,3 +129,21 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
+
+@Composable
+fun DaftarHewan(
+    itemHewan: List<DataHewan>,
+    onHewanClick: (DataHewan) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(modifier = modifier) {
+        items(items = itemHewan, key = { it.id }) { person ->
+            ItemHewan(
+                hewan = person,
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.padding_small))
+                    .clickable { onHewanClick(person) }
+            )
+        }
+    }
+}
