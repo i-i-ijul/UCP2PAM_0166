@@ -12,6 +12,9 @@ class AuthInterceptor(
 
     override fun intercept(chain: Interceptor.Chain): Response {
 
+        val token = runBlocking {
+            tokenManager.getToken()
+        }
 
         return chain.proceed(request)
     }
