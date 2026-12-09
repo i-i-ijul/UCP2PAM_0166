@@ -21,6 +21,48 @@ class HomeViewModel(private val repositoriDataHewan: RepositoriDataHewan) : View
     var listHewan: StatusUiHewan by mutableStateOf(StatusUiHewan.Loading)
         private set
 
+    var searchNama by mutableStateOf("")
+        private set
+
+    var filterJenis by mutableStateOf("Semua Jenis")
+        private set
+
+    fun updateSearchNama(nama: String) {
+        searchNama = nama
+    }
+
+    fun updateFilterJenis(jenis: String) {
+        filterJenis = jenis
+    }
+
+    val daftarJenis: List<String>
+        get() {
+            val data = (listHewan as? StatusUiHewan.Success)?.hewan
+                ?: emptyList()
+
+            return data.map { it.jenis }
+                .distinct()
+                .sorted()
+        }
+
+    val hewanTerfilter: List<DataHewan>
+        get() {
+            val data = (listHewan as? StatusUiHewan.Success)?.hewan
+                ?: emptyList()
+
+            return data.filter { hewan ->
+                val cocokNama = hewan.nama.contains(
+                    searchNama,
+                    ignoreCase = true
+                )
+
+                val cocokJenis = filterJenis == "Semua Jenis" ||
+                        hewan.jenis == filterJenis
+
+                cocokNama && cocokJenis
+            }
+        }
+
     init {
         loadHewan()
     }
