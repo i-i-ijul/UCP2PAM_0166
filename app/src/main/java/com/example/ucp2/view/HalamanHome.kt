@@ -84,3 +84,26 @@ fun HomeScreen(
         )
     }
 }
+
+@Composable
+fun HomeBody(
+    statusUiHewan: StatusUiHewan,
+    onHewanClick: (Int) -> Unit,
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+){
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+    ){
+        when(statusUiHewan){
+            is StatusUiHewan.Loading -> LoadingScreen()
+            is StatusUiHewan.Success -> DaftarHewan(statusUiHewan.hewan,
+                onHewanClick = {onHewanClick(it.id)} )
+            is StatusUiHewan.Error -> ErrorScreen(
+                retryAction,
+                modifier = modifier.fillMaxSize()
+            )
+        }
+    }
+}
