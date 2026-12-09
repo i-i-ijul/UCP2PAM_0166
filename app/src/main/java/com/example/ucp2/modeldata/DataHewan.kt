@@ -26,3 +26,12 @@ data class DetailHewan(
     val harga: Int = 0,
     val status: String = "tersedia"
 )
+
+fun DetailHewan.toDataHewan(): DataHewan = DataHewan(
+    id = id,
+    nama = nama,
+    jenis = jenis,
+    tanggal_lahir = tanggal_lahir,
+    harga = harga,
+    status = status
+)
