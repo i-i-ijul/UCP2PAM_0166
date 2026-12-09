@@ -22,6 +22,7 @@ fun HewanTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
     navigateUp: () -> Unit = {}
 ) {
+    CenterAlignedTopAppBar(title = { Text(title) },
                 }
             }
         }
