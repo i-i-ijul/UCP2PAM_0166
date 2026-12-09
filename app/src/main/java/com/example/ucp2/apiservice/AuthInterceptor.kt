@@ -16,6 +16,15 @@ class AuthInterceptor(
             tokenManager.getToken()
         }
 
+        val request = chain.request()
+            .newBuilder()
+            .apply {
+                if (!token.isNullOrBlank()) {
+                    addHeader("Authorization", "Bearer $token")
+                }
+            }
+            .build()
+
         return chain.proceed(request)
     }
 }
