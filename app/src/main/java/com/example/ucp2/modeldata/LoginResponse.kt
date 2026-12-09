@@ -8,3 +8,9 @@ data class LoginResponse(
     val token: String,
     val user: DataUser
 )
+
+@Serializable
+data class DataUser(
+    val id: String,
+    val username: String
+)
