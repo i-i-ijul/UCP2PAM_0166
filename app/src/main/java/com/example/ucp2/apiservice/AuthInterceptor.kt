@@ -8,6 +8,11 @@ import okhttp3.Response
 
 class AuthInterceptor(
     private val tokenManager: TokenManager
-) :
+) : Interceptor {
+
+    override fun intercept(chain: Interceptor.Chain): Response {
+
+
+        return chain.proceed(request)
     }
 }
