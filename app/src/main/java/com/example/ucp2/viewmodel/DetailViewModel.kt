@@ -16,6 +16,7 @@ import java.io.IOException
 
 sealed interface StatusUIDetail {
     data class Success(val satuHewan: HewanDetailResponse) : StatusUIDetail
+    object Error : StatusUIDetail
 }
 
 }
