@@ -161,6 +161,87 @@ fun HomeBody(
         }
     }
 }
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun KolomPencarian(
+    searchNama: String,
+    onSearchNamaChange: (String) -> Unit,
+    daftarJenis: List<String>,
+    filterJenis: String,
+    onFilterJenisChange: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        OutlinedTextField(
+            value = searchNama,
+            onValueChange = onSearchNamaChange,
+            label = { Text("Cari nama hewan") },
+            placeholder = { Text("Masukkan nama hewan...") },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = "Cari"
+                )
+            },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        ExposedDropdownMenuBox(
+            expanded = expanded,
+            onExpandedChange = {
+                expanded = !expanded
+            }
+        ) {
+            OutlinedTextField(
+                value = filterJenis,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text("Filter Jenis") },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(
+                        expanded = expanded
+                    )
+                },
+                singleLine = true,
+                modifier = Modifier
+                    .menuAnchor()
+                    .fillMaxWidth()
+            )
+
+            ExposedDropdownMenu(
+                expanded = expanded,
+                onDismissRequest = {
+                    expanded = false
+                }
+            ) {
+                DropdownMenuItem(
+                    text = { Text("Semua Jenis") },
+                    onClick = {
+                        onFilterJenisChange("Semua Jenis")
+                        expanded = false
+                    }
+                )
+
+                daftarJenis.forEach { jenis ->
+                    DropdownMenuItem(
+                        text = { Text(jenis) },
+                        onClick = {
+                            onFilterJenisChange(jenis)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
     Image(
