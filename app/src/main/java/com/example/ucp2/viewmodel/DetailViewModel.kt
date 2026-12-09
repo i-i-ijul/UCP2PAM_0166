@@ -47,4 +47,13 @@ class DetailViewModel(
             }
         }
     }
+
+    suspend fun hapusSatuHewan() {
+        val resp: Response<Void> = repositoriDataHewan.hapusSatuHewan(idHewan)
+        if (resp.isSuccessful) {
+            println("Sukses Hapus Data: ${resp.message()}")
+        } else {
+            println("Gagal Hapus Data: ${resp.errorBody()}")
+        }
+    }
 }
