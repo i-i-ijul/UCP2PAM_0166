@@ -16,3 +16,18 @@ interface RepositoriDataAccount {
         dataLogin: LoginRequest
     ): Response<LoginResponse>
 }
+
+class JaringanRepositoriDataAccount(
+    private val serviceApiAccount: AccountApiService
+) : RepositoriDataAccount {
+
+    override suspend fun postRegister(
+        dataRegister: DataRegister
+    ): Response<Void> =
+        serviceApiAccount.postRegister(dataRegister)
+
+    override suspend fun postLogin(
+        dataLogin: LoginRequest
+    ): Response<LoginResponse> =
+        serviceApiAccount.postLogin(dataLogin)
+}
