@@ -8,16 +8,21 @@
     <string name="register">Register</string>
     <string name="logout">Logout</string>
     <string name="username">Username</string>
+    <string name="username1">Masukkan Username</string>
     <string name="email">Email</string>
+    <string name="email1">Masukkan Email</string>
     <string name="password">Password</string>
+    <string name="password1">Masukkan Password</string>
     <string name="confirm_password">Konfirmasi Password</string>
     <string name="login_title">Selamat Datang Kembali!</string>
     <string name="register_title">Buat Akun Dulu Ah</string>
     <string name="login_description">Silakan login buat ngelanjutin</string>
     <string name="register_description">Daftarin akun buat mulai pake TernakKU</string>
+    <string name="tanya_login">Belum punya akun? Daftar dulu ya!</string>
+    <string name="tanya_register">Udah punya akun? Masuk aja!</string>
 
     <!-- Dashboard -->
-    <string name="dashboard">Dashboard</string>
+    <string name="dashboard">Input Hewan</string>
     <string name="welcome">Selamat Datang di TernakKU!</string>
     <string name="menu_hewan">Data Hewan</string>
     <string name="entry_hewan">Entry Hewan</string>
@@ -34,7 +39,10 @@
     <string name="jenis_hewan">Jenis Hewan</string>
     <string name="tanggal_lahir">Tanggal Lahir</string>
     <string name="harga_hewan">Harga Hewan</string>
+    <string name="filter_hewan">Filter Hewan</string>
     <string name="status_hewan">Status Hewan</string>
+    <string name="pilih">Pilih Tanggal Lahir</string>
+    <string name="semua_jenis">Semua Jenis</string>
 
     <!-- Status Hewan -->
     <string name="status_tersedia">Tersedia</string>
@@ -63,6 +71,7 @@
 
     <!-- Validator -->
     <string name="error_username_kosong">Username gaboleh kosong</string>
+    <string name="hewan_kosong">Hewan ga ketemu</string>
     <string name="error_email_kosong">Email gaboleh kosong</string>
     <string name="error_password_kosong">Password gaboleh kosong</string>
     <string name="error_harga_invalid">Harga harus lebih dari 0</string>
