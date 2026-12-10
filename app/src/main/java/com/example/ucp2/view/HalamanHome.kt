@@ -139,7 +139,7 @@ fun HomeBody(
 
                 if (hewanTerfilter.isEmpty()) {
                     Text(
-                        text = "Hewan tidak ditemukan",
+                        text = stringResource(R.string.hewan_kosong),
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(24.dp)
                     )
@@ -203,7 +203,7 @@ fun KolomPencarian(
                 value = filterJenis,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Filter Jenis") },
+                label = { Text(stringResource(R.string.filter_hewan)) },
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(
                         expanded = expanded
@@ -222,7 +222,7 @@ fun KolomPencarian(
                 }
             ) {
                 DropdownMenuItem(
-                    text = { Text("Semua Jenis") },
+                    text = { Text(stringResource(R.string.semua_jenis)) },
                     onClick = {
                         onFilterJenisChange("Semua Jenis")
                         expanded = false
@@ -231,7 +231,7 @@ fun KolomPencarian(
 
                 daftarJenis.forEach { jenis ->
                     DropdownMenuItem(
-                        text = { Text(jenis) },
+                        text = { Text(stringResource(R.string.jenis_hewan)) },
                         onClick = {
                             onFilterJenisChange(jenis)
                             expanded = false

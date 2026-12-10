@@ -170,10 +170,10 @@ fun FormTambahHewan(
                     onValueChange = {},
                     readOnly = true,
                     label = {
-                        Text("Tgl Lahir")
+                        Text(stringResource(R.string.tanggal_lahir))
                     },
                     placeholder = {
-                        Text("Pilih tanggal lahir")
+                        Text(stringResource(R.string.pilih))
                     },
                     trailingIcon = {
                         IconButton(
@@ -209,14 +209,21 @@ fun FormTambahHewan(
                 yearRange = 1900..Calendar.getInstance().get(Calendar.YEAR),
                 selectableDates = object : SelectableDates {
                     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-                        val today = Calendar.getInstance().apply {
+                        val today = Calendar.getInstance()
+
+                        val todayUtc = Calendar.getInstance(
+                            TimeZone.getTimeZone("UTC")
+                        ).apply {
+                            set(Calendar.YEAR, today.get(Calendar.YEAR))
+                            set(Calendar.MONTH, today.get(Calendar.MONTH))
+                            set(Calendar.DAY_OF_MONTH, today.get(Calendar.DAY_OF_MONTH))
                             set(Calendar.HOUR_OF_DAY, 0)
                             set(Calendar.MINUTE, 0)
                             set(Calendar.SECOND, 0)
                             set(Calendar.MILLISECOND, 0)
                         }.timeInMillis
 
-                        return utcTimeMillis <= today
+                        return utcTimeMillis <= todayUtc
                     }
                 }
             )
@@ -247,7 +254,7 @@ fun FormTambahHewan(
                         },
                         enabled = datePickerState.selectedDateMillis != null
                     ) {
-                        Text("Pilih")
+                        Text(stringResource(R.string.pilih))
                     }
                 },
                 dismissButton = {
@@ -256,14 +263,14 @@ fun FormTambahHewan(
                             showDatePicker = false
                         }
                     ) {
-                        Text("Batal")
+                        Text(stringResource(R.string.batal))
                     }
                 }
             ) {
                 DatePicker(
                     state = datePickerState,
                     title = {
-                        Text("Pilih Tanggal Lahir")
+                        Text(stringResource(R.string.pilih))
                     },
                     showModeToggle = false
                 )
@@ -319,7 +326,7 @@ fun FormTambahHewan(
                 pilihanStatus.forEach { status ->
                     DropdownMenuItem(
                         text = {
-                            Text(text = status)
+                            Text(stringResource(R.string.status_hewan))
                         },
                         onClick = {
                             onValueChange(

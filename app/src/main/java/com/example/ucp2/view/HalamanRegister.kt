@@ -21,9 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.ucp2.R
 
 @Composable
 fun RegisterScreen(
@@ -43,14 +45,14 @@ fun RegisterScreen(
     ) {
 
         Text(
-            text = "TernakKU",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineLarge
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Buat akun baru",
+            text = stringResource(R.string.register_title),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -59,8 +61,8 @@ fun RegisterScreen(
         OutlinedTextField(
             value = username,
             onValueChange = { username = it },
-            label = { Text("Username") },
-            placeholder = { Text("Masukkan username") },
+            label = { Text(stringResource(R.string.username)) },
+            placeholder = { Text(stringResource(R.string.username1)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -70,8 +72,8 @@ fun RegisterScreen(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
-            placeholder = { Text("Masukkan email") },
+            label = { Text(stringResource(R.string.email)) },
+            placeholder = { Text(stringResource(R.string.email1)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -84,8 +86,8 @@ fun RegisterScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
-            placeholder = { Text("Masukkan password") },
+            label = { Text(stringResource(R.string.password)) },
+            placeholder = { Text(stringResource(R.string.password1)) },
             modifier = Modifier.fillMaxWidth(),
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
@@ -104,7 +106,7 @@ fun RegisterScreen(
             enabled = username.isNotBlank() && email.isNotBlank() &&
                     password.isNotBlank()
         ) {
-            Text("Daftar")
+            Text(stringResource(R.string.register_description))
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -112,7 +114,7 @@ fun RegisterScreen(
         TextButton(
             onClick = onLoginClick
         ) {
-            Text("Sudah punya akun? Login")
+            Text(stringResource(R.string.tanya_register))
         }
     }
 }

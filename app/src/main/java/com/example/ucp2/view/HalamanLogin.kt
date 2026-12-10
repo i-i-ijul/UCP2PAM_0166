@@ -21,9 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.ucp2.R
 
 @Composable
 fun LoginScreen(
@@ -42,14 +44,14 @@ fun LoginScreen(
     ) {
 
         Text(
-            text = "TernakKU",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineLarge
         )
 
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "Selamat datang kembali!",
+            text = stringResource(R.string.login_title),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -58,8 +60,8 @@ fun LoginScreen(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
-            placeholder = { Text("Masukkan email") },
+            label = { Text(stringResource(R.string.email1)) },
+            placeholder = { Text(stringResource(R.string.email)) },
             modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Email
@@ -72,8 +74,8 @@ fun LoginScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
-            placeholder = { Text("Masukkan password") },
+            label = { Text(stringResource(R.string.password1)) },
+            placeholder = { Text(stringResource(R.string.password)) },
             modifier = Modifier.fillMaxWidth(),
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(
@@ -92,7 +94,7 @@ fun LoginScreen(
             enabled = email.isNotBlank()
                     && password.isNotBlank()
         ) {
-            Text("Login")
+            Text(stringResource(R.string.login))
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -100,7 +102,7 @@ fun LoginScreen(
         TextButton(
             onClick = onRegisterClick
         ) {
-            Text("Belum punya akun? Daftar")
+            Text(stringResource(R.string.tanya_login))
         }
     }
 }
